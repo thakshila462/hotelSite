@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dining - Cinnomen Grand</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* Navbar */
+    .navbar {
+      transition: background-color 0.4s ease;
+      padding: 0.8rem 1rem;
+    }
+    .navbar.scrolled {
+      background-color: rgba(0, 0, 0, 0.9) !important;
+    }
+    .navbar-brand img {
+      height: 45px;
+      width: 45px;
+      object-fit: cover;
+      margin-right: 8px;
+      border-radius: 50%;
+      display: block;
+    }
+    #logo {
+      width: 270px;
+      height: 100px;
+      margin: 0;
+      border-radius: 0;
+    }
+    .navbar .nav-link {
+      font-weight: 500;
+      margin-left: 15px;
+      transition: color 0.3s;
+    }
+    .navbar .nav-link:hover {
+      color: #f1c40f;
+    }
+
+    /* Hero Section Background */
+    .hero-section {
+      background: url('/assets/images/diningbackgroun.jpeg') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Bigger card images */
+    .card-img-top {
+      height: 250px;
+      object-fit: cover;
+    }
+    .card {
+      border-radius: 15px;
+    }
+
+    /* Featured Images Section */
+    .featured-images img {
+      transition: transform 0.3s;
+    }
+    .featured-images img:hover {
+      transform: scale(1.05);
+    }
+
+       /* Footer */
+    .footer {
+      background: #0a0a0a;
+      color: #fff;
+      padding: 50px 20px 20px;
+      font-size: 0.95rem;
+    }
+    .footer h5 {
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    .footer a {
+      color: #bbb;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      color: #f1c40f;
+    }
+    .footer .social-icons a {
+      display: inline-block;
+      margin: 0 8px;
+      font-size: 1.2rem;
+      color: #fff;
+      transition: color 0.3s;
+    }
+    .footer .social-icons a:hover {
+      color: #f1c40f;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.85rem;
+      border-top: 1px solid #333;
+      padding-top: 15px;
+    }
+
+    .card img {
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.card:hover img {
+  transform: scale(1.05);
+}
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img id="logo" src="/assets/images/lghotel.png" alt="Hotel Logo">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
+          <li class="nav-item"><a class="nav-link active" href="dining.html">Dining</a></li>
+          <li class="nav-item"><a class="nav-link" href="facility.html">Facilities</a></li>
+          <li class="nav-item"><a class="nav-link" href="gellary.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="display-3 fw-bold">World-Class Dining</h1>
+      <p class="lead">Taste flavors from Sri Lanka, India, China, and the West</p>
+    </div>
+  </section>
+<!-- Dining Description Section -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-4 fw-bold">The choicest cuisine, yours to savour</h2>
+    <p class="lead text-muted text-justify">
+      The ultimate in culinary indulgence at some of the best restaurants in Kalutara, are yours at Royal Palms with varied ambiences and diverse cuisine to enjoy day or night. 
+      Discover lavish spreads of fine fare at <b>Ranthalu</b> – our main restaurant on the upper ground floor, where you can dine in air conditioned comfort or take in the ocean breeze from the open terrace. 
+      The legendary buffets serve Sri Lankan, Western and Asian fare with a wonderful array of delights to pick from. There are also theme nights throughout the week where you can even dress up to match and join in the fun.
+    </p>
+    <p class="text-muted text-justify">
+      If you prefer a more sedate setting, opt for a fine dining experience at our authentic <b>Japanese Restaurant</b> where exquisite East Asian fare awaits you. 
+      For light meals and snacks by day, the <b>Palmetto Coffee Shop</b> is the place to be. They also serve traditional dishes off a charcoal grill by night.
+    </p>
+    <p class="text-muted text-justify">
+      If you’re looking for liquid refreshment, the <b>Hurricane Lounge Bar</b> is where you can sip your favourites accompanied by glorious sunsets and relaxing live music. 
+      By day, the <b>swim up pool bar</b> offers plenty of choice to dip and sip. 
+      The <b>Cabana</b> – our beach bar and café serves truly delectable light meals from an a la carte menu as well as light snacks and drinks throughout the day and into the evening. 
+      If you are still buzzing and want to party the night away, head down to <b>Below Zero</b>.
+    </p>
+  </div>
+</section>
+
+
+<!-- Featured Images Section -->
+<div class="container-fluid py-5 featured-images">
+  <div class="row g-3 align-items-stretch">
+
+    <!-- Left Image -->
+    <div class="col-12 col-md-4 d-flex justify-content-center">
+      <img src="/assets/images/Bhall1.jpeg" 
+           class="rounded shadow" 
+           style="height: 100%; width: 100%; object-fit: cover;" 
+           alt="Left Image">
+    </div>
+
+    <!-- Center Three Images Stacked Vertically -->
+    <div class="col-12 col-md-4 d-flex flex-column justify-content-center align-items-center gap-3">
+      <img src="/assets/images/image1.jpeg" class="rounded shadow" style="max-height: 150px; width: auto;" alt="Center Image 1">
+      <img src="/assets/images/Bhall1.jpeg" class="rounded shadow" style="max-height: 150px; width: auto;" alt="Center Image 2">
+      <img src="/assets/images/image3.jpg" class="rounded shadow" style="max-height: 150px; width: auto;" alt="Center Image 3">
+    </div>
+
+    <!-- Right Image -->
+    <div class="col-12 col-md-4 d-flex justify-content-center">
+      <img src="/assets/images/indining.jpeg" 
+           class="rounded shadow" 
+           style="height: 100%; width: 100%; object-fit: cover;" 
+           alt="Right Image">
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+
+  <p style="font-size: large; color: #bbb;background-color: #333; text-decoration: double;text-align: center;"> <b>ABOUT FOODS........</b></p>
+
+  <!-- Dining Cards -->
+  <div class="container py-5">
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      <div class="col">
+        <div class="card h-100 shadow-lg">
+          <img src="/assets/images/srdining.jpeg" class="card-img-top" alt="Sri Lankan Cuisine">
+          <div class="card-body">
+            <h3 class="card-title">Sri Lankan Cuisine</h3>
+            <p class="card-text">Enjoy hoppers, rice & curry, and spicy seafood made with traditional island spices.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-lg">
+          <img src="/assets/images/indining.jpeg" class="card-img-top" alt="Indian Cuisine">
+          <div class="card-body">
+            <h3 class="card-title">Indian Cuisine</h3>
+            <p class="card-text">Tandoori, biryani, and rich curries prepared by our master Indian chefs.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-lg">
+          <img src="/assets/images/cndining.jpeg" class="card-img-top" alt="Chinese Cuisine">
+          <div class="card-body">
+            <h3 class="card-title">Chinese Cuisine</h3>
+            <p class="card-text">Delight in noodles, fried rice, stir-fries, and sweet & sour dishes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 shadow-lg">
+          <img src="/assets/images/westerndining.jpeg" class="card-img-top" alt="Western Cuisine">
+          <div class="card-body">
+            <h3 class="card-title">Western Cuisine</h3>
+            <p class="card-text">Steaks, pastas, burgers, and fresh salads in an elegant atmosphere.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+   <p style="font-size: large; color: #bbb;background-color: #333; text-decoration: double;text-align: center;"> <b> 🍽 ABOUT DINING AREAS........</b></p>
+
+  <section id="dining" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5 fw-bold">🍽</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+
+      <!-- Card 1 -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/maindi.jpeg" class="card-img-top" alt="Fine Dining">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Main Resturant</h5>
+            <p class="card-text text-muted">Experience gourmet cuisine prepared by our master chefs with a blend of traditional and modern flavors.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/di1.jpeg" class="card-img-top" alt="Buffet">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Indoor Bar</h5>
+            <p class="card-text text-muted">Enjoy unlimited variety with our grand buffet featuring international and local delicacies.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/di3.jpeg" class="card-img-top" alt="Outdoor Dining">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Outdoor Bar</h5>
+            <p class="card-text text-muted">Dine under the stars with a serene ambiance and stunning views of the surroundings.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/di2.jpeg" class="card-img-top" alt="Private Dining">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Outdoor Dining</h5>
+            <p class="card-text text-muted">Exclusive private dining experience with personalized service for special occasions.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+   <!-- Footer -->
+  <footer class="footer mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3">
+          <h5>Cinnomen Grand Hotel</h5>
+          <p>Cinnomen Grand  Galle Road,<br>Galle, Sri Lanka</p>
+          <p>Tel: +94 347788995</p>
+          <p><a href="mailto:info@royalpalms.lk">info@cinnomenGrand.lk</a></p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <h5>Navigation</h5>
+          <p><a href="/index.html">Home</a></p>
+          <p><a href="/pages/rooms.html">Rooms</a></p>
+          <p><a href="/pages/dining.html">Dining</a></p>
+          <p><a href="/pages/facility.html">Facilities</a></p>
+          <p><a href="/pages/gellary.html">Gallery</a></p>
+          <p><a href="/pages/contact.html">Contact Us</a></p>
+        </div>
+        <div class="col-md-3">
+           <h5>Our Hotels</h5>
+          <p><a href="#">Cinnomen blue sea veiw Hotels</a></p>
+        </div>
+        <div class="col-md-3">
+          <h5>Signup for Special Offers</h5>
+          <form>
+            <div class="input-group mb-3">
+              <input type="email" class="form-control" placeholder="Enter your email">
+              <button class="btn btn-warning" type="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 Cinnomen Grand Hotel,Galle. All Rights Reserved |Thakshila
+      </div>
+    </div>
+  </footer>
+
+ 
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Navbar Scroll Effect -->
+  <script>
+    window.addEventListener("scroll", function() {
+      let nav = document.querySelector(".navbar");
+      nav.classList.toggle("scrolled", window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>

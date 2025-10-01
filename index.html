@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinnomen Grand Hotel</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .navbar {
+      transition: background-color 0.4s ease;
+      padding: 0.8rem 1rem;
+    }
+    .navbar.scrolled {
+      background-color: rgba(0, 0, 0, 0.9) !important;
+    }
+    .navbar-brand img {
+      height: 45px;
+      width: 45px;
+      object-fit: cover;
+      margin-right: 8px;
+      border-radius: 50%;
+      display: block;
+    }
+    .navbar .nav-link {
+      font-weight: 500;
+      margin-left: 15px;
+      transition: color 0.3s;
+    }
+    .navbar .nav-link:hover {
+      color: #f1c40f;
+    }
+
+    /* Fullscreen Carousel */
+    #carouselExample,
+    #carouselExample .carousel-inner,
+    #carouselExample .carousel-item {
+      height: 100vh;
+      width: 100vw;
+    }
+    #carouselExample img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      filter: brightness(70%);
+    }
+    .carousel-caption {
+      bottom: 40%;
+    }
+    .carousel-caption h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+    .carousel-caption p {
+      font-size: 1.2rem;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.7);
+    }
+    .btn-book {
+      background-color: #f1c40f;
+      color: #000;
+      font-weight: 600;
+      border-radius: 25px;
+      padding: 10px 25px;
+      transition: 0.3s;
+    }
+    .btn-book:hover {
+      background-color: #d4ac0d;
+      color: #fff;
+    }
+    #logo {
+      width: 270px;
+      height: 100px;
+      margin: 0;
+      border-radius: 0;
+    }
+
+    .image-wrapper {
+      overflow: hidden;
+      width: 100%;
+    }
+    .image-row {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    .image-box {
+      flex: 0 0 33.33%;
+      max-width: 80%;
+      padding: 5px;
+    }
+    .image-box img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    #hero-section {
+      width: 100%;
+      padding: 50px 20px;
+      background-color: #f5f5f5;
+    }
+    #hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    #hero-content > div {
+      flex: 1;
+      min-width: 300px;
+    }
+    #hero-content img {
+      flex: 1;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .main-topic {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .para1 {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+    @media (max-width: 768px) {
+      #hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      #hero-content img {
+        max-width: 100%;
+      }
+    }
+
+    /* Footer */
+    .footer {
+      background: #0a0a0a;
+      color: #fff;
+      padding: 50px 20px 20px;
+      font-size: 0.95rem;
+    }
+    .footer h5 {
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    .footer a {
+      color: #bbb;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      color: #f1c40f;
+    }
+    .footer .social-icons a {
+      display: inline-block;
+      margin: 0 8px;
+      font-size: 1.2rem;
+      color: #fff;
+      transition: color 0.3s;
+    }
+    .footer .social-icons a:hover {
+      color: #f1c40f;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.85rem;
+      border-top: 1px solid #333;
+      padding-top: 15px;
+    }
+
+    /* Hero Section Background */
+    .hero-section {
+      background: url('/assets/images/diningbackgroun.jpeg') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+
+      .gallery-big {
+    height: 500px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  .gallery-small {
+    height: 240px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, border 0.2s;
+  }
+  .gallery-small:hover {
+    transform: scale(1.05);
+    border: 3px solid #f1c40f;
+  }
+
+    #roomsCarousel img {
+    height: 350px; /* Adjust as needed */
+    object-fit: cover;
+  }
+  .card-img-overlay h6 {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 5px 10px;
+    border-radius: 5px;
+  }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img id="logo" src="/assets/images/lghotel.png" alt="Hotel Logo">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/pages/rooms.html">Rooms</a></li>
+          <li class="nav-item"><a class="nav-link" href="/pages/dining.html">Dining</a></li>
+          <li class="nav-item"><a class="nav-link" href="/pages/facility.html">Facilities</a></li>
+           <li class="nav-item"><a class="nav-link" href="/pages/gellary.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="/pages/contact.html">Contact</a></li>
+         
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Fullscreen Carousel -->
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="/assets/images/image5.jpg" class="d-block w-100" alt="Hotel View 1">
+      <div class="carousel-caption">
+        <h1>Welcome to Cinnomen Grand Hotel</h1>
+        <p>Luxury & Comfort in Every Stay</p>
+        <!-- ✅ Book Now triggers modal -->
+        <a href="#" class="btn btn-book" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Now</a>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="/assets/images/image2.jpg" class="d-block w-100" alt="Hotel View 2">
+      <div class="carousel-caption">
+        <h1>Elegant Rooms & Suites</h1>
+        <p>Experience World-Class Hospitality</p>
+        <a href="/pages/rooms.html" class="btn btn-book" data-bs-toggle="roommodal" data-bs-target="#RoomModal">View Rooms</a>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="/assets/images/diningbackgroun.jpeg" class="d-block w-100" alt="Hotel View 3">
+      <div class="carousel-caption">
+        <h1>Fine Dining & Cuisine</h1>
+        <p>Delicious Meals from Top Chefs</p>
+        <a href="/pages/dining.html" class="btn btn-book" data-bs-toggle="diningmodal" data-bs-target="#DiningModal">Explore Dining</a>
+      </div>
+    </div>
+    <div class="carousel-item">
+  <img src="/assets/images/image4.jpg" class="d-block w-100" alt="Room Facility 3">
+  <div class="carousel-caption">
+    <h1> Facilities</h1>
+    <p>Experience ultimate comfort and modern amenities during your stay.</p>
+   
+    <a href="/pages/facility.html" class="btn btn-book" data-bs-toggle="facilitymodal" data-bs-target="#FacilityModal">Explore Facility</a>
+  </div>
+</div>
+
+     <div class="carousel-item">
+      <img src="/assets/images/galleryimg.jpeg" class="d-block w-100" alt="Hotel View 3">
+      <div class="carousel-caption">
+       <h1>Our Gallery</h1>
+     <p>Discover the beauty of Thakshila Hotel through our curated collection of images</p>
+     <a href="/pages/gellary.html" class="btn btn-book" data-bs-toggle="gallerymodal" data-bs-target="#galleryModal">View Gallery</a>
+
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="/assets/images/contactcover.jpeg" class="d-block w-100" alt="Hotel View 3">
+      <div class="carousel-caption">
+     <h1>Contact Us</h1>
+<p>We're here to assist you with bookings, inquiries, or special requests</p>
+<a href="/pages/contact.html" class="btn btn-book" data-bs-toggle="contactmodal" data-bs-target="#contactModal">Get in Touch</a>
+
+
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- ✅ Booking Modal -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background: #2c2c2c; color: white;">
+      <div class="modal-header border-0">
+        <h5 class="modal-title" id="bookingModalLabel">Check Availability</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <!-- Check In / Check Out -->
+          <div class="row mb-3">
+            <div class="col">
+              <label for="checkin" class="form-label">Check In</label>
+              <input type="date" id="checkin" class="form-control" required>
+            </div>
+            <div class="col">
+              <label for="checkout" class="form-label">Check Out</label>
+              <input type="date" id="checkout" class="form-control" required>
+            </div>
+          </div>
+
+          <!-- Nationality -->
+          <div class="mb-3">
+            <label for="nationality" class="form-label">Nationality</label>
+            <select id="nationality" class="form-select">
+              <option value="">Select your nationality</option>
+              <option value="Sri Lanka">Sri Lanka</option>
+              <option value="India">India</option>
+              <option value="UK">United Kingdom</option>
+              <option value="USA">USA</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- Flexible Dates -->
+          <div class="form-check mb-3">
+            <input type="checkbox" id="flexible" class="form-check-input">
+            <label class="form-check-label" for="flexible">Flexible Dates</label>
+          </div>
+
+          <!-- Promo Code -->
+          <div class="mb-3">
+            <label for="promo" class="form-label">Promo Code</label>
+            <input type="text" id="promo" class="form-control" placeholder="Enter code (if any)">
+          </div>
+
+          <!-- Submit Button -->
+          <div class="d-grid">
+            <button type="submit" class="btn btn-warning btn-lg fw-bold">Check Availability</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ✅ End Booking Modal -->
+
+   
+ <!--Main Section -->
+<section id="hero-section" class="position-relative">
+  <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100" 
+       style="background: rgba(255, 255, 255, 0.5); z-index: 1;color: #000;"></div>
+
+  <div class="container position-relative text-white py-5" style="z-index: 2;">
+    <div class="row align-items-center">
+      
+      <!-- Text Content -->
+      <div style="color: #000;"  class="col-lg-6 mb-4 mb-lg-0">
+        <p class="text-uppercase fw-light mb-2" style="letter-spacing: 2px;">Welcome To</p>
+        <h1 class="display-4 fw-bold mb-3">
+          Cinnomen Grand Awaits, Step In...
+        </h1>
+        <p class="lead mb-3">
+          Blue skies, warm sands and blazing sunsets… another day in paradise? At one of the finest beach hotels in Sri Lanka, five-star luxury and indulgence is yours to enjoy at our spacious resort in Kalutara.
+        </p>
+        <p class="mb-0">
+          As the sun sets fire to the horizon, let the gold-tipped surf roll gently to your feet and ebb away. You are on holiday after all…
+        </p>
+        <a href="#rooms-section" class="btn btn-warning mt-4">Explore Rooms & Suites</a>
+      </div>
+
+      <!-- Image -->
+      <div class="col-lg-6 text-center">
+        <img src="/assets/images/wlcmImage.jpg" alt="Welcome Image" class="img-fluid rounded shadow-lg">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+  <!-- Image Slider -->
+  <div class="container text-center">
+    <div class="image-wrapper">
+      <div class="image-row" id="imageRow">
+        <div class="image-box"><img src="/assets/images/wall1.jpeg" alt="1"></div>
+        <div class="image-box"><img src="/assets/images/wall2.jpeg" alt="2"></div>
+        <div class="image-box"><img src="/assets/images/wall3.jpeg" alt="3"></div>
+        <div class="image-box"><img src="/assets/images/wall4.jpeg" alt="4"></div>
+        <div class="image-box"><img src="/assets/images/wall1.jpeg" alt="5"></div>
+        <div class="image-box"><img src="/assets/images/wall2.jpeg" alt="6"></div>
+        <div class="image-box"><img src="/assets/images/wall3.jpeg" alt="7"></div>
+      </div>
+    </div>
+    <button id="shiftBtn" class="btn btn-primary mt-3">Shift Images</button>
+  </div>
+
+<!-- Gallery Section -->
+<section class="gallery-section py-5">
+  <div class="container-fluid">
+    <div class="row g-3">
+      
+      <!-- Left Side: Big Carousel -->
+      <div class="col-lg-8">
+        <div id="galleryCarousel" class="carousel slide carousel-fade shadow rounded" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="/assets/images/Bhall1.jpeg" class="d-block w-100 gallery-big" alt="Gallery Image 1">
+            </div>
+            <div class="carousel-item">
+              <img src="/assets/images/chinadi.jpeg" class="d-block w-100 gallery-big" alt="Gallery Image 2">
+            </div>
+            <div class="carousel-item">
+              <img src="/assets/images/contact2.jpeg" class="d-block w-100 gallery-big" alt="Gallery Image 3">
+            </div>
+            <div class="carousel-item">
+              <img src="/assets/images/bhall2.jpeg" class="d-block w-100 gallery-big" alt="Gallery Image 4">
+            </div>
+            <div class="carousel-item">
+              <img src="/assets/images/du4.jpeg" class="d-block w-100 gallery-big" alt="Gallery Image 5">
+            </div>
+          </div>
+          <!-- Controls -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon bg-dark rounded-circle p-2"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon bg-dark rounded-circle p-2"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Side: Thumbnail Carousel -->
+      <div class="col-lg-4">
+        <div id="thumbCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+
+            <!-- First slide (2 thumbnails) -->
+            <div class="carousel-item active">
+              <div class="d-flex flex-column gap-3">
+                <img src="/assets/images/contactimg.jpeg" class="img-fluid rounded shadow gallery-small"
+                     data-bs-target="#galleryCarousel" data-bs-slide-to="0" alt="Thumb 1">
+                <img src="/assets/images/du1.jpeg" class="img-fluid rounded shadow gallery-small"
+                     data-bs-target="#galleryCarousel" data-bs-slide-to="1" alt="Thumb 2">
+              </div>
+            </div>
+
+            <!-- Second slide (2 thumbnails) -->
+            <div class="carousel-item">
+              <div class="d-flex flex-column gap-3">
+                <img src="/assets/images/di3.jpeg" class="img-fluid rounded shadow gallery-small"
+                     data-bs-target="#galleryCarousel" data-bs-slide-to="2" alt="Thumb 3">
+                <img src="/assets/images/Exe3.jpeg" class="img-fluid rounded shadow gallery-small"
+                     data-bs-target="#galleryCarousel" data-bs-slide-to="3" alt="Thumb 4">
+              </div>
+            </div>
+
+            <!-- Third slide (1 thumbnail) -->
+            <div class="carousel-item">
+              <div class="d-flex flex-column gap-3">
+                <img src="/assets/images/wall4.jpeg" class="img-fluid rounded shadow gallery-small"
+                     data-bs-target="#galleryCarousel" data-bs-slide-to="4" alt="Thumb 5">
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Thumbnail Controls -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#thumbCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon bg-dark rounded-circle p-2"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#thumbCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon bg-dark rounded-circle p-2"></span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- About Us Section -->
+<section id="about-us" class="py-5 bg-light">
+  <div class="container">
+
+    <!-- First Row: Text + Image -->
+    <div class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <h2 class="mb-4">About Us</h2>
+        <p>
+          Cinnomen Grand Hotel is the epitome of luxury, elegance, and sophistication. Situated in the historic and picturesque city of Galle, Sri Lanka, the hotel perfectly blends modern comfort with traditional Sri Lankan charm. Whether you are here for leisure, business, or a special celebration, Cinnomen Grand Hotel promises an unforgettable stay.
+        </p>
+        <p>
+          The hotel offers lavish accommodations designed with meticulous attention to detail, featuring bespoke furnishings, modern amenities, and exquisite Sri Lankan craftsmanship. Each room and suite provides a sanctuary of comfort, ensuring relaxation and privacy for all guests.
+        </p>
+        <p>
+          Cinnomen Grand Hotel is renowned for its culinary excellence. Our signature restaurant serves a fusion of authentic Sri Lankan flavors and international cuisine, curated by experienced chefs. Guests can also enjoy a range of bars and lounges, offering premium beverages and cocktails in a stylish and relaxing ambiance.
+        </p>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="/assets/images/hmAbout.jpeg" alt="Cinnomen Grand Hotel" class="img-fluid rounded shadow-lg">
+      </div>
+    </div>
+
+    <!-- Second Row: Remaining Text -->
+    <div class="row">
+      <div class="col-md-12">
+        <p>
+          Wellness and recreation are at the heart of the hotel experience. The spa offers rejuvenating treatments inspired by traditional Sri Lankan practices, while the fully-equipped fitness center helps guests maintain their routine. The outdoor pool is ideal for leisure or casual relaxation under the tropical sun.
+        </p>
+        <p>
+          For corporate guests and event planners, the hotel provides versatile meeting rooms, conference halls, and banquet facilities, equipped with modern technology to ensure seamless events. Our team can also organize tailor-made tours, cultural excursions, and adventure activities to explore the rich heritage and natural beauty of Galle and its surroundings.
+        </p>
+        <p>
+          Galle itself is a treasure trove of history and culture, famous for its UNESCO-listed fort, colonial architecture, scenic beaches, and vibrant local markets. At Cinnomen Grand Hotel, every guest is treated as a very important person, with personalized service, attention to detail, and a commitment to creating memorable experiences.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<!-- Dining Section -->
+<section   style="background-color: #fff;" id="dining-section" class="position-relative">
+  <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100" 
+       style="background: rgba(255, 255, 255, 0.5); z-index: 1; color: #000;"></div>
+
+  <div class="container position-relative text-white py-5" style="z-index: 2;">
+    <div class="row align-items-center">
+      
+      <!-- Image (Left Side) -->
+      <div class="col-lg-6 text-center mb-4 mb-lg-0">
+        <img src="/assets/images/hmdininh.jpeg" alt="Welcome Image" class="img-fluid rounded shadow-lg">
+      </div>
+
+      <!-- Text Content (Right Side) -->
+      <div class="col-lg-6" style="color: #000;">
+        <p class="text-uppercase fw-light mb-2" style="letter-spacing: 2px;">About</p>
+        <h1 class="display-4 fw-bold mb-3">
+        
+            World-Class Dining.......
+        </h1>
+        <p class="lead mb-3">
+  Savour the finest flavors and culinary delights at our exquisite dining venues. From gourmet international cuisine to authentic local specialties, every meal is a celebration of taste and quality.
+</p>
+<p class="mb-0">
+  Whether enjoying a romantic dinner, a family feast, or a casual meal with friends, let our chefs take your palate on an unforgettable journey. Dining here is more than a meal—it’s an experience.
+</p>
+
+        <a href="/pages/dining.html" class="btn btn-warning mt-4">Explore Dining</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <section id="dining" class="py-5 bg-light">
+  <div class="container">
+   
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+
+      <!-- Card 1 -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/maindi.jpeg" class="card-img-top" alt="Fine Dining">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Main Resturant</h5>
+            <p class="card-text text-muted">Experience gourmet cuisine prepared by our master chefs with a blend of traditional and modern flavors.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/di1.jpeg" class="card-img-top" alt="Buffet">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Indoor Bar</h5>
+            <p class="card-text text-muted">Enjoy unlimited variety with our grand buffet featuring international and local delicacies.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/di3.jpeg" class="card-img-top" alt="Outdoor Dining">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Outdoor Bar</h5>
+            <p class="card-text text-muted">Dine under the stars with a serene ambiance and stunning views of the surroundings.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/di2.jpeg" class="card-img-top" alt="Private Dining">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Outdoor Dining</h5>
+            <p class="card-text text-muted">Exclusive private dining experience with personalized service for special occasions.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+ <!-- facility Section -->
+<section style="background-color: #fff;" id="facility-section" class="position-relative">
+  <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100" 
+       style="background: rgba(255, 255, 255, 0.5); z-index: 1;color: #000;"></div>
+
+  <div class="container position-relative text-white py-5" style="z-index: 2;">
+    <div class="row align-items-center">
+      
+      <!-- Text Content -->
+      <div style="color: #000;"  class="col-lg-6 mb-4 mb-lg-0">
+        <p class="text-uppercase fw-light mb-2" style="letter-spacing: 2px;">About</p>
+        <h1 class="display-4 fw-bold mb-3">
+         Facilities......
+        </h1>
+       <p class="lead mb-3">
+  Discover a world of comfort, relaxation, and entertainment at our resort. From rejuvenating spa treatments to fun-filled activities for all ages, our facilities are designed to make your stay unforgettable.
+</p>
+<p class="mb-0">
+  Whether you wish to unwind by the pool, work out in our modern gym, or let the little ones explore our kids’ play area, every moment here is tailored for your enjoyment and well-being.
+</p>
+
+        <a href="/pages/facility.html" class="btn btn-warning mt-4">Explore Facilities</a>
+      </div>
+
+      <!-- Image -->
+      <div class="col-lg-6 text-center">
+        <img src="/assets/images/homeFcility.jpeg" alt="Welcome Image" class="img-fluid rounded shadow-lg">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Facilities Section -->
+<section id="facilities" class="py-5 bg-light">
+  <div class="container">
+    <!-- Title -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Our Facilities</h2>
+      <p class="text-muted">Discover the range of facilities designed for your comfort, relaxation, and entertainment.</p>
+    </div>
+
+    <!-- Facilities Grid -->
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+
+      <!-- Games Room -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/game1.jpeg" class="card-img-top" alt="Games Room">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Games Room</h5>
+            <p class="card-text text-muted">Enjoy billiards, board games, and indoor fun for all ages in our games lounge.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spa -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/sp1.jpeg" class="card-img-top" alt="Spa">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Luxury Spa</h5>
+            <p class="card-text text-muted">Relax and rejuvenate with our signature spa therapies and wellness treatments.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yoga -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/hmyoga.jpeg" class="card-img-top" alt="Yoga">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Yoga & Meditation</h5>
+            <p class="card-text text-muted">Find peace with guided yoga and meditation sessions overlooking nature.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Swimming Pool -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/phool2.jpg" class="card-img-top" alt="Swimming Pool">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Swimming Pool</h5>
+            <p class="card-text text-muted">Dive into relaxation with our crystal-clear outdoor pool and sun loungers.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gym -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/jym2.jpeg" class="card-img-top" alt="Gym">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Fitness Center</h5>
+            <p class="card-text text-muted">Stay active during your stay with our modern gym and personal trainers.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kids Play Area -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/hmkids.jpeg" class="card-img-top" alt="Kids Area">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Kids Play Area</h5>
+            <p class="card-text text-muted">Fun-filled safe space for kids to play, explore, and enjoy supervised activities.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Rooms Section -->
+<section id="rooms-section" class="py-5 bg-light">
+  <div class="container">
+    <!-- Title -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Our Rooms</h2>
+      <p class="text-muted">Choose from a variety of luxurious rooms and suites tailored for your comfort.</p>
+       <a href="/pages/rooms.html" class="btn btn-warning mt-4">Explore Rooms</a>
+    </div>
+
+    <!-- Rooms Carousel -->
+    <div id="roomsCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <!-- Room 1 -->
+        <div class="carousel-item active">
+          <img src="/assets/images/room1.jpeg" class="d-block w-100 rounded shadow" alt="Luxury Room">
+          <div class="carousel-caption d-none d-md-block">
+            <h5 class="bg-dark px-3 py-1 d-inline-block rounded">Luxury Room</h5>
+          </div>
+        </div>
+
+        <!-- Room 2 -->
+        <div class="carousel-item">
+          <img src="/assets/images/room2.jpeg" class="d-block w-100 rounded shadow" alt="Deluxe Suite">
+          <div class="carousel-caption d-none d-md-block">
+            <h5 class="bg-dark px-3 py-1 d-inline-block rounded">Deluxe Suite</h5>
+          </div>
+        </div>
+
+        <!-- Room 3 -->
+        <div class="carousel-item">
+          <img src="/assets/images/room3.jpeg" class="d-block w-100 rounded shadow" alt="Family Room">
+          <div class="carousel-caption d-none d-md-block">
+            <h5 class="bg-dark px-3 py-1 d-inline-block rounded">Family Room</h5>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#roomsCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#roomsCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<!-- Room Suites Section -->
+<section id="room-suites" class="py-5 bg-light">
+  <div class="container">
+    <!-- Title -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Our Room Suites</h2>
+      <p class="text-muted">Experience comfort and luxury in our carefully designed rooms and suites for every type of traveler.</p>
+    </div>
+
+    <!-- Room Suites Grid -->
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+
+      <!-- Deluxe Room -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/du2.jpeg" class="card-img-top" alt="Deluxe Room">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Deluxe Room</h5>
+            <p class="card-text text-muted">Spacious rooms with elegant décor, modern amenities, and a cozy king-size bed.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Executive Suite -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/Exe2.jpeg" class="card-img-top" alt="Executive Suite">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Executive Suite</h5>
+            <p class="card-text text-muted">Luxurious suite with separate living area, premium facilities, and stunning views.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Family Suite -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/Exe1.jpeg" class="card-img-top" alt="Family Suite">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Family Suite</h5>
+            <p class="card-text text-muted">Comfortable and spacious suite perfect for families, with multiple beds and extra amenities.</p>
+          </div>
+        </div>
+      </div>
+
+    
+
+      <!-- Presidential Suite -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/du1.jpeg "class="card-img-top" alt="Presidential Suite">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Presidential Suite</h5>
+            <p class="card-text text-muted">Ultimate luxury with grand living spaces, exclusive services, and panoramic views.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Standard Room -->
+      <div class="col">
+        <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+          <img src="/assets/images/heri3.jpeg" class="card-img-top" alt="Standard Room">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Standard Room</h5>
+            <p class="card-text text-muted">Cozy and comfortable rooms with essential amenities for a pleasant stay.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+  <!-- Footer -->
+  <footer class="footer mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3">
+          <h5>Cinnomen Grand Hotel</h5>
+          <p>Cinnomen Grand  Galle Road,<br>Galle, Sri Lanka</p>
+          <p>Tel: +94 347788995</p>
+          <p><a href="mailto:info@royalpalms.lk">info@cinnomenGrand.lk</a></p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <h5>Navigation</h5>
+          <p><a href="/index.html">Home</a></p>
+          <p><a href="/pages/rooms.html">Rooms</a></p>
+          <p><a href="/pages/dining.html">Dining</a></p>
+          <p><a href="/pages/facility.html">Facilities</a></p>
+          <p><a href="/pages/gellary.html">Gallery</a></p>
+          <p><a href="/pages/contact.html">Contact Us</a></p>
+        </div>
+        <div class="col-md-3">
+          <h5>Our Hotels</h5>
+          <p><a href="#">Cinnomen blue sea veiw Hotels</a></p>
+          
+      
+        </div>
+        <div class="col-md-3">
+          <h5>Signup for Special Offers</h5>
+          <form>
+            <div class="input-group mb-3">
+              <input type="email" class="form-control" placeholder="Enter your email">
+              <button class="btn btn-warning" type="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 Cinnomen Grand Hotel,Galle. All Rights Reserved |Thakshila
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+ 
+
+  <!-- Navbar Scroll Effect -->
+  <script>
+    window.addEventListener("scroll", function() {
+      let nav = document.querySelector(".navbar");
+      nav.classList.toggle("scrolled", window.scrollY > 50);
+    });
+  </script>
+
+  <!-- Shift Images JS -->
+  <script>
+    const imageRow = document.getElementById('imageRow');
+    const shiftBtn = document.getElementById('shiftBtn');
+    shiftBtn.addEventListener('click', () => {
+      const cols = Array.from(imageRow.children);
+      imageRow.appendChild(cols[0]);
+    });
+  </script>
+</body>
+</html>

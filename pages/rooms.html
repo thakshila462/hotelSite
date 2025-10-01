@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms -Cinnomen Grand</title>
+      <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Include Google Fonts and AOS CSS in <head> -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+
+  <style>
+
+     body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+     /* Navbar */
+    .navbar {
+      transition: background-color 0.4s ease;
+      padding: 0.8rem 1rem;
+    }
+    .navbar.scrolled {
+      background-color: rgba(0, 0, 0, 0.9) !important;
+    }
+    .navbar-brand img {
+      height: 45px;
+      width: 45px;
+      object-fit: cover;
+      margin-right: 8px;
+      border-radius: 50%;
+      display: block;
+    }
+    #logo {
+      width: 270px;
+      height: 100px;
+      margin: 0;
+      border-radius: 0;
+    }
+    .navbar .nav-link {
+      font-weight: 500;
+      margin-left: 15px;
+      transition: color 0.3s;
+    }
+    .navbar .nav-link:hover {
+      color: #f1c40f;
+    }
+     /* Hero Section Background */
+    .hero-section {
+      background: url('/assets/images/room3.jpeg') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+      .card-custom {
+    background: #f8f9fa; /* light gray background */
+    border-radius: 15px;
+    padding: 1rem;
+    font-family: 'Roboto', sans-serif;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card-custom:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .card-title {
+    font-weight: 700;
+    color: #343a40;
+  }
+
+  .card-text i {
+    color: #610474;
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+  }
+
+  .card-text i:hover {
+    transform: scale(1.2);
+  }
+
+  .card-body{
+    background-color: #989c9c;
+  }
+  .container1{
+    background-color: #ffffff;
+    color: #000000;
+    margin-left: 5%;
+    margin-right: 5%;
+    
+    border-radius: 25px;
+  }
+
+  .imgRoom{
+    width: 400px;
+    height: 250px;
+  }
+
+
+    /* Footer */
+    .footer {
+      background: #0a0a0a;
+      color: #fff;
+      padding: 50px 20px 20px;
+      font-size: 0.95rem;
+    }
+    .footer h5 {
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    .footer a {
+      color: #bbb;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      color: #f1c40f;
+    }
+    .footer .social-icons a {
+      display: inline-block;
+      margin: 0 8px;
+      font-size: 1.2rem;
+      color: #fff;
+      transition: color 0.3s;
+    }
+    .footer .social-icons a:hover {
+      color: #f1c40f;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.85rem;
+      border-top: 1px solid #333;
+      padding-top: 15px;
+    }
+
+    /* Make all room/facility images consistent */
+.facility-img,
+.carousel-inner img {
+  width: 100%;
+  height: 400px; /* You can adjust this height */
+  object-fit: cover; /* Crops image while keeping aspect ratio */
+  border-radius: 10px; /* Optional: match rounded look */
+}
+
+
+
+
+  </style>
+</head>
+<body>
+
+      <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img id="logo" src="/assets/images/lghotel.png" alt="Hotel Logo">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link " href="/index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="rooms.html">Rooms</a></li>
+          <li class="nav-item"><a class="nav-link" href="dining.html">Dining</a></li>
+          <li class="nav-item"><a class="nav-link" href="facility.html">Facilities</a></li>
+              <li class="nav-item"><a class="nav-link" href="gellary.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="display-3 fw-bold">Elegant Rooms & Suites</h1>
+      <p class="lead">Txperience comfort, style, and convenience in every room.</p>
+    </div>
+  </section>
+
+<!-- Room Details Section -->
+<section class="room-details-section py-5" style="background-color: #fdf3e7;">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Room Description + Carousel -->
+      <div class="col-lg-8">
+        <h2 class="fw-bold mb-4" style="color: #2c3e50; letter-spacing: 1px;">Abodes of Elegance, Yours to Enjoy</h2>
+
+        <!-- Room Carousel -->
+        <div id="roomCarousel" class="carousel slide carousel-fade mb-4 rounded shadow-sm" data-bs-ride="carousel" data-bs-interval="3000">
+          <div class="carousel-inner rounded">
+            <div class="carousel-item active">
+              <img src="/assets/images/room1.jpeg" class="d-block w-100 rounded" style="height: 400px; object-fit: cover;" alt="Room 1">
+            </div>
+            <div class="carousel-item">
+              <img src="/assets/images/room2.jpeg" class="d-block w-100 rounded" style="height: 400px; object-fit: cover;" alt="Room 2">
+            </div>
+            <div class="carousel-item">
+              <img src="/assets/images/room3.jpeg" class="d-block w-100 rounded" style="height: 400px; object-fit: cover;" alt="Room 3">
+            </div>
+          </div>
+          <!-- Carousel Controls -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#roomCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#roomCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+
+        <p class="fs-5 text-muted mb-3">
+          Choose your indulgence at one of the most spacious luxury hotels in Kalutara. Take your pick from <strong>129 elegant rooms</strong> and <strong>7 suites</strong>, all complete with every convenience and beautiful sea views.
+        </p>
+        <p class="fs-5 text-muted">
+          We have <strong>122 Deluxe Rooms</strong>, <strong>2 Royal Colonial Suites</strong>, <strong>1 Heritage Suite</strong>, <strong>4 Executive Suites</strong>, and <strong>2 Penthouse Suites</strong>. The suites have private patios or balconies, and the Penthouse Suites feature Jacuzzis for the ultimate indulgence.
+        </p>
+      </div>
+
+      <!-- Room Info Cards -->
+      <div  class="col-lg-4">
+        <!-- Check-In / Check-Out Card -->
+        <div style="background-color: #000000;border-radius: 20px;" class="card bg-dark text-white shadow-sm mb-4">
+          <divs style="background-color: #000000;border-radius: 20px;" class="card-body">
+            <h5 class="card-title fw-bold mb-3">
+              <i class="fa-solid fa-clock me-2"></i>Check-In / Check-Out
+            </h5>
+            <p class="mb-2">
+              <i class="fa-solid fa-arrow-right-from-bracket me-2"></i>
+              <strong>Check-In:</strong> 02:00 PM
+            </p>
+            <p class="mb-0">
+              <i class="fa-solid fa-arrow-left-to-line me-2"></i>
+              <strong>Check-Out:</strong> 12:00 PM
+            </p>
+          </div>
+        </div>
+
+      <!-- Room Information Card (Updated with Facilities Style) -->
+<div style="background-color: #000000;border-radius: 20px;" class="card bg-dark text-white shadow-sm">
+  <div style="background-color: #000000;border-radius: 20px;" class="card-body">
+    <h5 class="card-title fw-bold mb-3 text-center">
+      <i class="fa-solid fa-bed me-2"></i>Room Information
+    </h5>
+    <p class="text-center mb-4">
+      The comforts you expect and some specials to ensure your stay is unforgettable.
+    </p>
+
+    <div class="row text-white">
+      <div class="col-6 mb-3 d-flex align-items-center">
+        <i class="fa-solid fa-hotel me-2"></i> Total Rooms: 122
+      </div>
+      <div class="col-6 mb-3 d-flex align-items-center">
+        <i class="fa-solid fa-couch me-2"></i> Deluxe Rooms: 122
+      </div>
+      <div class="col-6 mb-3 d-flex align-items-center">
+        <i class="fa-solid fa-gem me-2"></i> Royal Colonial Suites: 2
+      </div>
+      <div class="col-6 mb-3 d-flex align-items-center">
+        <i class="fa-solid fa-landmark me-2"></i> Heritage Suite: 1
+      </div>
+      <div class="col-6 mb-3 d-flex align-items-center">
+        <i class="fa-solid fa-building me-2"></i> Executive Suites: 4
+      </div>
+      <div class="col-6 mb-3 d-flex align-items-center">
+        <i class="fa-solid fa-person-booth me-2"></i> Penthouse Suites: 2
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+
+
+<p style="font-size: 34px;text-align: center;text-decoration: black;background-color: #f3ed93;"><b><u>About Rooms</u></b></p>
+<!-- Rooms Section -->
+<section class="facility-section">
+  <div class="container">
+
+    <!-- Deluxe Rooms (Image Left, Info Right) -->
+<div class="row align-items-center mb-5 flex-md-row-reverse">
+  <!-- Text Info -->
+  <div class="col-md-6 order-md-1">
+    <h2>Deluxe Rooms</h2>
+    <p>Our Deluxe Rooms are designed to provide guests with the perfect blend of comfort and luxury. Featuring elegant interiors and modern amenities, they are ideal for business travelers and families alike.</p>
+    <ul>
+      <li>Spacious king-size bed</li>
+      <li>Private balcony with garden or city view</li>
+      <li>Complimentary Wi-Fi & smart TV</li>
+      <li>Mini bar & 24/7 room service</li>
+    </ul>
+  </div>
+  
+  <!-- Image Carousel -->
+  <div class="col-md-6 order-md-2">
+    <div id="deluxeCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="/assets/images/du1.jpeg" class="d-block w-100 facility-img" alt="Deluxe Room 1">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/du2.jpeg" class="d-block w-100 facility-img" alt="Deluxe Room 2">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/du3.jpeg" class="d-block w-100 facility-img" alt="Deluxe Room 3">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/du4.jpeg" class="d-block w-100 facility-img" alt="Deluxe Room 3">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Royal Colonial Suites (Image Right, Info Left) -->
+<div class="row align-items-center mb-5">
+  <!-- Text Info -->
+  <div class="col-md-6 order-md-1">
+    <h2>Royal Colonial Suites</h2>
+    <p>Our Royal Colonial Suites are the epitome of grandeur and sophistication. Designed with a blend of timeless colonial architecture and modern luxury, they provide a truly royal experience for our esteemed guests.</p>
+    <ul>
+      <li>Spacious living and dining area</li>
+      <li>Luxurious king-size bed with premium linens</li>
+      <li>Private balcony with panoramic views</li>
+      <li>Personal butler service</li>
+      <li>Exclusive access to VIP lounge & services</li>
+    </ul>
+  </div>
+
+  <!-- Image Carousel -->
+  <div class="col-md-6 order-md-2">
+    <div id="royalSuiteCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="/assets/images/ro1.jpeg" class="d-block w-100 facility-img" alt="Royal Colonial Suite 1">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/ro2.jpeg" class="d-block w-100 facility-img" alt="Royal Colonial Suite 2">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images//ro3.jpeg" class="d-block w-100 facility-img" alt="Royal Colonial Suite 3">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Heritage Suite (Image Left, Info Right) -->
+<div class="row align-items-center mb-5 flex-md-row-reverse">
+  <!-- Text Info -->
+  <div class="col-md-6 order-md-1">
+    <h2>Heritage Suite</h2>
+    <p>The Heritage Suite is a masterpiece of elegance, combining classic charm with modern comforts. With its exquisite décor, spacious layout, and premium amenities, it offers guests a truly unique and memorable stay.</p>
+    <ul>
+      <li>Elegantly designed interiors with heritage-style furnishings</li>
+      <li>Spacious king-size bedroom with luxury linens</li>
+      <li>Private lounge area for relaxation</li>
+      <li>Complimentary high-speed Wi-Fi & entertainment system</li>
+      <li>24/7 butler and room service</li>
+    </ul>
+  </div>
+
+  <!-- Image Carousel -->
+  <div class="col-md-6 order-md-2">
+    <div id="heritageCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="/assets/images/heri1.jpeg" class="d-block w-100 facility-img" alt="Heritage Suite 1">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/heri2.jpeg" class="d-block w-100 facility-img" alt="Heritage Suite 2">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/heri3.jpeg" class="d-block w-100 facility-img" alt="Heritage Suite 3">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Executive Suites (Image Right, Info Left) -->
+<div class="row align-items-center mb-5">
+  <!-- Text Info -->
+  <div class="col-md-6 order-md-1">
+    <h2>Executive Suites</h2>
+    <p>Our Executive Suites are designed for discerning business and leisure travelers who value comfort, privacy, and style. With modern interiors and top-class amenities, they are perfect for extended stays or high-profile visits.</p>
+    <ul>
+      <li>Spacious king-size bed with premium bedding</li>
+      <li>Dedicated work desk and executive lounge access</li>
+      <li>Private living area with modern entertainment system</li>
+      <li>Complimentary high-speed Wi-Fi</li>
+      <li>24/7 concierge and in-room dining services</li>
+    </ul>
+  </div>
+
+  <!-- Image Carousel -->
+  <div class="col-md-6 order-md-2">
+    <div id="executiveCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="/assets/images/Exe1.jpeg" class="d-block w-100 facility-img" alt="Executive Suite 1">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/Exe2.jpeg "class="d-block w-100 facility-img" alt="Executive Suite 2">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/Exe3.jpeg" class="d-block w-100 facility-img" alt="Executive Suite 3">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Penthouse Suites (Image Left, Info Right) -->
+<div class="row align-items-center mb-5 flex-md-row-reverse">
+  <!-- Text Info -->
+  <div class="col-md-6 order-md-1">
+    <h2>Penthouse Suites</h2>
+    <p>The Penthouse Suites offer the pinnacle of luxury living with breathtaking panoramic views, expansive interiors, and unmatched exclusivity. Perfect for VIP guests and those seeking the ultimate indulgence.</p>
+    <ul>
+      <li>Expansive master bedroom with king-size bed</li>
+      <li>Private rooftop terrace with infinity pool</li>
+      <li>Spacious living and dining areas</li>
+      <li>State-of-the-art entertainment and smart home system</li>
+      <li>Dedicated personal concierge service</li>
+    </ul>
+  </div>
+
+  <!-- Image Carousel -->
+  <div class="col-md-6 order-md-2">
+    <div id="penthouseCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="/assets/images/pentho.jpeg" class="d-block w-100 facility-img" alt="Penthouse Suite 1">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/pentho1.jpeg" class="d-block w-100 facility-img" alt="Penthouse Suite 2">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/pentho2.jpeg" class="d-block w-100 facility-img" alt="Penthouse Suite 3">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+    </div>
+
+    </section>
+
+
+
+
+
+
+  <!-- Footer -->
+  <footer class="footer mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3">
+          <h5>Cinnomen Grand Hotel</h5>
+          <p>Cinnomen Grand  Galle Road,<br>Galle, Sri Lanka</p>
+          <p>Tel: +94 347788995</p>
+          <p><a href="mailto:info@royalpalms.lk">info@cinnomenGrand.lk</a></p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <h5>Navigation</h5>
+           <p><a href="/index.html">Home</a></p>
+          <p><a href="/pages/rooms.html">Rooms</a></p>
+          <p><a href="/pages/dining.html">Dining</a></p>
+          <p><a href="/pages/facility.html">Facilities</a></p>
+          <p><a href="/pages/gellary.html">Gallery</a></p>
+          <p><a href="/pages/contact.html">Contact Us</a></p>
+        </div>
+        <div class="col-md-3">
+           <h5>Our Hotels</h5>
+          <p><a href="#">Cinnomen blue sea veiw Hotels</a></p>
+        </div>
+        <div class="col-md-3">
+          <h5>Signup for Special Offers</h5>
+          <form>
+            <div class="input-group mb-3">
+              <input type="email" class="form-control" placeholder="Enter your email">
+              <button class="btn btn-warning" type="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 Cinnomen Grand Hotel,Galle. All Rights Reserved |Thakshila
+      </div>
+    </div>
+  </footer>
+    
+
+
+
+
+
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Navbar Scroll Effect -->
+  <script>
+    window.addEventListener("scroll", function() {
+      let nav = document.querySelector(".navbar");
+      nav.classList.toggle("scrolled", window.scrollY > 50);
+    });
+  </script>
+
+  <!-- Include AOS JS at the bottom of body -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    once: true
+  });
+</script>
+</body>
+</html>

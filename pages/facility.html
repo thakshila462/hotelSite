@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Facilities - Cinnomen Grand</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Navbar logo */
+ 
+      /* Navbar */
+    .navbar {
+      transition: background-color 0.4s ease;
+      padding: 0.8rem 1rem;
+    }
+    .navbar.scrolled {
+      background-color: rgba(0, 0, 0, 0.9) !important;
+    }
+    .navbar-brand img {
+      height: 45px;
+      width: 45px;
+      object-fit: cover;
+      margin-right: 8px;
+      border-radius: 50%;
+      display: block;
+    }
+    #logo {
+      width: 270px;
+      height: 100px;
+      margin: 0;
+      border-radius: 0;
+    }
+    .navbar .nav-link {
+      font-weight: 500;
+      margin-left: 15px;
+      transition: color 0.3s;
+    }
+    .navbar .nav-link:hover {
+      color: #f1c40f;
+    }
+
+    /* Full-screen Hero Banner */
+    .facility-banner {
+      position: relative;
+      width: 100%;
+      height: 100vh; /* Full viewport height */
+      background: url('/assets/images/image4.jpg') no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* Centered overlay box */
+    .facility-box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin-left: 50px;
+      box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .facility-box h3 {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .facility-item {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .facility-item i {
+      color: #00695c;
+      margin-right: 10px;
+    }
+
+    /* Facilities Section */
+    .facility-section {
+      padding: 100px 0 60px 0;
+    }
+
+    .facility-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      transition: transform 0.4s ease;
+    }
+
+    .facility-img:hover {
+      transform: scale(1.05);
+    }
+
+        /* Make all room/facility images consistent */
+.facility-img,
+.carousel-inner img {
+  width: 100%;
+  height: 400px; /* You can adjust this height */
+  object-fit: cover; /* Crops image while keeping aspect ratio */
+  border-radius: 10px; /* Optional: match rounded look */
+}
+
+    .facility-text h2 {
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .facility-text p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    /* Alternate section background */
+    .alt-bg {
+      background: #f9f9f9;
+    }
+
+    /* Gallery images */
+    .facility-gallery img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    
+       /* Footer */
+    .footer {
+      background: #0a0a0a;
+      color: #fff;
+      padding: 50px 20px 20px;
+      font-size: 0.95rem;
+    }
+    .footer h5 {
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    .footer a {
+      color: #bbb;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      color: #f1c40f;
+    }
+    .footer .social-icons a {
+      display: inline-block;
+      margin: 0 8px;
+      font-size: 1.2rem;
+      color: #fff;
+      transition: color 0.3s;
+    }
+    .footer .social-icons a:hover {
+      color: #f1c40f;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.85rem;
+      border-top: 1px solid #333;
+      padding-top: 15px;
+    }
+  </style>
+</head>
+<body>
+<!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img id="logo" src="/assets/images/lghotel.png" alt="Hotel Logo">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
+          <li class="nav-item"><a class="nav-link" href="dining.html">Dining</a></li>
+          <li class="nav-item"><a class="nav-link active" href="facility.html">Facilities</a></li>
+          <li class="nav-item"><a class="nav-link" href="gellary.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  
+
+  <!-- Full-Screen Hero Banner -->
+  <section class="facility-banner">
+
+    
+  </section>
+<!-- Facilities Section -->
+<section class="facility-section">
+  <div class="container">
+
+    <!-- Swimming Pool (Image Right, Info Left) -->
+    <div class="row align-items-center mb-5">
+      <div class="col-md-6 order-md-2">
+        <h2>Luxury Swimming Pool</h2>
+        <p>White House Hotel has a large outdoor pool that is available for both guests who are staying at the hotel as well as outsiders. The magnificently lit pool area creates a stunning scene during evenings.</p>
+        <ul>
+          <li>Evening entertainment</li>
+          <li>Special pool restaurant area with VIP menu and VIP cutlery</li>
+          <li>Jacuzzi area</li>
+          <li>Bouncy Castle</li>
+        </ul>
+      </div>
+      <div class="col-md-6 order-md-1">
+        <div id="poolCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="/assets/images/phool1.jpg" class="d-block w-100 facility-img" alt="Swimming Pool 1">
+            </div>
+            <div class="carousel-item">
+              <img src="/assets/images/phool2.jpg" class="d-block w-100 facility-img" alt="Swimming Pool 2">
+            </div>
+            <div class="carousel-item">
+              <img src="/assets//images/phool3.jpg" class="d-block w-100 facility-img" alt="Swimming Pool 3">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spa (Image Left, Info Right) -->
+    <div class="row align-items-center mb-5 flex-md-row-reverse">
+      <div class="col-md-6 order-md-2">
+        <h2>Spa & Wellness</h2>
+        <p>Our luxury spa offers a peaceful retreat for relaxation and rejuvenation. Professional therapists provide a variety of massages, therapies, and wellness treatments in a tranquil environment.</p>
+        <ul>
+          <li>Full-body massage treatments</li>
+          <li>Sauna and steam room</li>
+          <li>Facial and beauty treatments</li>
+          <li>Private couples’ therapy rooms</li>
+        </ul>
+      </div>
+      <div class="col-md-6 order-md-1">
+        <div id="spaCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="/assets/images/sp1.jpeg" class="d-block w-100 facility-img" alt="Spa 1">
+            </div>
+            <div class="carousel-item">
+              <img src="/assets/images/sp2.jpeg" class="d-block w-100 facility-img" alt="Spa 2">
+            </div>
+            <div class="carousel-item">
+              <img src="/assets/images/sp3.jpeg" class="d-block w-100 facility-img" alt="Spa 3">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- gym section -->
+  <div class="row align-items-center mb-5">
+  <div class="col-md-6 order-md-1">
+    <div id="gymCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="/assets/images/jym1.jpeg" class="d-block w-100 facility-img" alt="Gym 1">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/jym2.jpeg" class="d-block w-100 facility-img" alt="Gym 2">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/jym3.jpeg" class="d-block w-100 facility-img" alt="Gym 3">
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="col-md-6 order-md-2">
+    <h2>Modern Fitness Center</h2>
+    <p>Stay fit during your stay with our fully equipped fitness center featuring modern machines, personal trainers, and a motivational environment.</p>
+    <ul>
+      <li>Cardio and strength training equipment</li>
+      <li>Personal training sessions available</li>
+      <li>Yoga and aerobics classes</li>
+      <li>Locker rooms and shower facilities</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- Conference & Banquet Halls (Image Left, Info Right) -->
+<div class="row align-items-center mb-5 flex-md-row-reverse">
+  <div class="col-md-6 order-md-2">
+    <h2>Conference & Banquet Halls</h2>
+    <p>Our state-of-the-art conference and banquet halls are ideal for corporate meetings, weddings, and special events. Equipped with modern facilities and elegant interiors, we ensure your occasion is memorable and successful.</p>
+    <ul>
+      <li>Spacious halls with elegant décor</li>
+      <li>Advanced audio-visual equipment</li>
+      <li>Customizable seating arrangements</li>
+      <li>Catering and event planning services</li>
+    </ul>
+  </div>
+  <div class="col-md-6 order-md-1">
+    <div id="conferenceCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="/assets/images/Bhall1.jpeg" class="d-block w-100 facility-img" alt="Conference Hall 1">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/bhall2.jpeg" class="d-block w-100 facility-img" alt="Conference Hall 2">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/bhall3.jpeg" class="d-block w-100 facility-img" alt="Banquet Hall 3">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Games Area (Image Left, Info Right) -->
+<div class="row align-items-center mb-5 flex-md-row-reverse">
+  <div class="col-md-6 order-md-1">
+    <h2>Games Area</h2>
+    <p>Our games area is the perfect spot for entertainment and relaxation. Whether you enjoy indoor fun or group activities, we provide a wide variety of games for all ages to enjoy.</p>
+    <ul>
+      <li>Billiards and snooker tables</li>
+      <li>Table tennis and darts</li>
+      <li>Video games and arcade machines</li>
+      <li>Board games and family activities</li>
+    </ul>
+  </div>
+  <div class="col-md-6 order-md-2">
+    <div id="gamesCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="/assets/images/game1.jpeg" class="d-block w-100 facility-img" alt="Games Area 1">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/game2.jpeg" class="d-block w-100 facility-img" alt="Games Area 2">
+        </div>
+        <div class="carousel-item">
+          <img src="/assets/images/game3.jpeg" class="d-block w-100 facility-img" alt="Games Area 3">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+
+
+</section>
+
+<!-- Footer -->
+  <footer class="footer mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3">
+          <h5>Cinnomen Grand Hotel</h5>
+          <p>Cinnomen Grand  Galle Road,<br>Galle, Sri Lanka</p>
+          <p>Tel: +94 347788995</p>
+          <p><a href="mailto:info@royalpalms.lk">info@cinnomenGrand.lk</a></p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <h5>Navigation</h5>
+          <p><a href="/index.html">Home</a></p>
+          <p><a href="/pages/rooms.html">Rooms</a></p>
+          <p><a href="/pages/dining.html">Dining</a></p>
+          <p><a href="/pages/facility.html">Facilities</a></p>
+          <p><a href="/pages/gellary.html">Gallery</a></p>
+          <p><a href="/pages/contact.html">Contact Us</a></p>
+        </div>
+        <div class="col-md-3">
+           <h5>Our Hotels</h5>
+          <p><a href="#">Cinnomen blue sea veiw Hotels</a></p>
+        </div>
+        <div class="col-md-3">
+          <h5>Signup for Special Offers</h5>
+          <form>
+            <div class="input-group mb-3">
+              <input type="email" class="form-control" placeholder="Enter your email">
+              <button class="btn btn-warning" type="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+       © 2025 Cinnomen Grand Hotel,Galle. All Rights Reserved |Thakshila
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+   <!-- Navbar Scroll Effect -->
+  <script>
+    window.addEventListener("scroll", function() {
+      let nav = document.querySelector(".navbar");
+      nav.classList.toggle("scrolled", window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>
